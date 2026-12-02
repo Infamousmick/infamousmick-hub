@@ -1,13 +1,13 @@
-import "dotenv/config";
 import pc from "picocolors";
+import { env } from "./config/env";
 import app from "./app";
 
-const PORT = process.env.PORT || 5000;
-
 const initServer = async (): Promise<void> => {
-  app.listen(PORT, () => {
+  app.listen(env.PORT, () => {
     console.log(
-      pc.green(`Server running on http://localhost:${pc.yellow(PORT)}`),
+      pc.green(
+        `Server running in ${pc.cyan(env.NODE_ENV)} mode on http://localhost:${pc.yellow(env.PORT)}`
+      )
     );
   });
 };
