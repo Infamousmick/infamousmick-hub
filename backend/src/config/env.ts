@@ -7,6 +7,7 @@ const envSchema = z.object({
     .default("development"),
   PORT: z.coerce.number().int().positive().default(5000),
   CLIENT_URL: z.string().url("CLIENT_URL must be a valid URL"),
+  MONGO_URI: z.string().min(1, "MONGO_URI is required")
 });
 
 const parsedEnv = envSchema.safeParse(process.env);
